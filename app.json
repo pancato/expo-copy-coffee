@@ -8,7 +8,9 @@
     "scheme": "expo3d",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "buildNumber": "1",
+      "bundleIdentifier": "com.me.copycoffee"
     },
     "android": {
       "adaptiveIcon": {
@@ -25,6 +27,29 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "允许 $(PRODUCT_NAME) 使用相机拍摄物品照片。",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "允许 $(PRODUCT_NAME) 访问照片。",
+          "savePhotosPermission": "允许 $(PRODUCT_NAME) 保存生成的剪纸图片。",
+          "granularPermissions": ["photo"]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许 $(PRODUCT_NAME) 选择照片用于生成剪纸图片。",
+          "cameraPermission": "允许 $(PRODUCT_NAME) 使用相机拍摄物品照片。",
+          "microphonePermission": false
+        }
+      ],
       [
         "expo-splash-screen",
         {
